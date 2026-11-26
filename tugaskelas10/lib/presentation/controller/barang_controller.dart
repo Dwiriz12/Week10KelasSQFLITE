@@ -19,26 +19,69 @@ class BarangController extends GetxController{
   Future<void> getBarang()async{
     try{
       listBarang.value = await repo.getAll();
+    }catch (e){
       Get.snackbar(
-        "Succses",
-        "Data barang berhasil diambil",
-        backgroundColor: Colors.green,
+        "Error", 
+        "Error. $e", 
+        backgroundColor: Colors.red,
       );
-    }catch(e){
-      Get.snackbar("Error", "Error. $e", backgroundColor: Colors.red);
     }
   }
 
   Future<void> tambahBarang(Barang barang) async {
     try{
       await repo.insert(barang);
+      await getBarang();
+      
       Get.snackbar(
-        "Succes",
+        "Success",
         "Data ${barang.nama} berhasil ditambahkan",
         backgroundColor: Colors.green,
       );
-    }catch(e){
-      Get.snackbar("Error", "Error. $e", backgroundColor: Colors.red);
+    }catch (e){
+      Get.snackbar(
+        "Error", 
+        "Error. $e", 
+        backgroundColor: Colors.red,
+      );
+    }
+  }  
+
+  Future<void> updateBarang(Barang barang) async {
+    try{
+      await repo.update(barang);
+      await getBarang();
+
+      Get.snackbar(
+        "Success",
+        "Data ${barang.nama} berhasil diperbarui",
+        backgroundColor: Colors.green,
+      );
+    }catch (e){
+      Get.snackbar(
+        "Error", 
+        "Gagak memperbarui barang: $e", 
+        backgroundColor: Colors.red,
+      );
+    }
+  }  
+
+  Future<void> deleteBarang(int id) async {
+    try{
+      await repo.delete(id);
+      await getBarang();
+
+      Get.snackbar(
+        "Success",
+        "Barang berhasil dihapus",
+        backgroundColor: Colors.green,
+      );
+    }catch (e){
+      Get.snackbar(
+        "Error", 
+        "Gagal menghapus barang: $e", 
+        backgroundColor: Colors.red,
+      );
     }
   }  
 }
