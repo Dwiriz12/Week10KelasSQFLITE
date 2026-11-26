@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
+import 'package:tugaskelas10/presentation/pages/barang_pages.dart';
+import 'package:tugaskelas10/app_binding.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -10,8 +12,9 @@ class MyApp extends StatelessWidget {
   // This is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'Flutter Demo',
+      initialBinding: AppBinding(),
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -22,7 +25,7 @@ class MyApp extends StatelessWidget {
         // This works for code too, not just values.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const BarangPage(),
     );
   }
 }
