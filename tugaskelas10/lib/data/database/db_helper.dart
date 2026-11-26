@@ -18,11 +18,12 @@ class DbHelper {
       version: _dbVersion,
       onCreate:(db, version) async {
         await db.execute('''
-        CREATE TABLE $tableBarang
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nama TEXT NOT NULL,
-        harga INTEGER NOT NULL,
-        stock INTEGER NOT NULL)
+          CREATE TABLE $tableBarang(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nama TEXT NOT NULL,
+            harga INTEGER NOT NULL,
+            stok INTEGER NOT NULL
+          )
         ''');
       },
     );
